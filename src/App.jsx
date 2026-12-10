@@ -130,13 +130,18 @@ export default function TerminalDisplay({
                 ["Destination", destination],
                 ["Bus No", current ? current.bus.replace(" ", "-") : "—"],
               ].map(([label, value], i) => (
-                <div key={label} className="relative flex flex-col justify-center" style={{ paddingLeft: "4.3cqw" }}>
+                <div key={label} className="relative flex flex-col justify-center" style={{ paddingLeft: "2.3cqw" , paddingRight: "2.3cqw" }}>
                   {i > 0 && (
                     <span className="absolute left-0 w-px bg-white/70" style={{ top: "22%", height: "56%" }} />
                   )}
                   <Label>{label}</Label>
                   <TopValue>
-                    <span className={label === "Bus No" ? "blink-bg" : undefined}>{value}</span>
+                    <span
+                      className={label === "Bus No" ? "blink-bg" : undefined}
+                      style={label === "Destination" ? { fontSize: "1.35em" } : undefined}
+                    >
+                      {value}
+                    </span>
                   </TopValue>
                 </div>
               ))}

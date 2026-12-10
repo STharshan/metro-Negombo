@@ -6,15 +6,15 @@ const GOLD = "#eea508"; // header stripe, labels, icon, chevrons
 
 /* ---------- Timetable (24h) ---------- */
 const TIMETABLE = [
-  { bus: "NE 6591", arrival: "5:00", start: "5:10", block: "morning" },
-  { bus: "NE 6544", arrival: "5:30", start: "5:40", block: "morning" },
-  { bus: "NE 6569", arrival: "6:00", start: "6:10", block: "morning" },
-  { bus: "NE 6530", arrival: "6:20", start: "6:30", block: "morning" },
-  { bus: "NE 6514", arrival: "6:40", start: "6:50", block: "morning" },
-  { bus: "NE 6503", arrival: "7:00", start: "7:10", block: "morning" },
-  { bus: "NE 6554", arrival: "7:20", start: "7:30", block: "morning" },
-  { bus: "NE 6497", arrival: "7:40", start: "7:50", block: "morning" },
-  { bus: "NE 6591", arrival: "9:00", start: "9:15", block: "day" },
+  { bus: "NE 6591", arrival: "05:00", start: "05:10", block: "morning" },
+  { bus: "NE 6544", arrival: "05:30", start: "05:40", block: "morning" },
+  { bus: "NE 6569", arrival: "06:00", start: "06:10", block: "morning" },
+  { bus: "NE 6530", arrival: "06:20", start: "06:30", block: "morning" },
+  { bus: "NE 6514", arrival: "06:40", start: "06:50", block: "morning" },
+  { bus: "NE 6503", arrival: "07:00", start: "07:10", block: "morning" },
+  { bus: "NE 6554", arrival: "07:20", start: "07:30", block: "morning" },
+  { bus: "NE 6497", arrival: "07:40", start: "07:50", block: "morning" },
+  { bus: "NE 6591", arrival: "09:00", start: "09:15", block: "day" },
   { bus: "NE 6544", arrival: "10:00", start: "10:15", block: "day" },
   { bus: "NE 6569", arrival: "10:30", start: "10:45", block: "day" },
   { bus: "NE 6530", arrival: "11:00", start: "11:15", block: "day" },
@@ -69,7 +69,7 @@ const Chevrons = () => (
 
 export default function TerminalDisplay({
   bay = "B0",
-  route = "CM03",
+  route = "SPR01",
   destination = "Negombo",
   timetable = TIMETABLE,
 }) {
@@ -164,7 +164,7 @@ export default function TerminalDisplay({
             </div>
 
             {/* >> */}
-            <div className="flex justify-center p-5">
+            <div className="flex justify-center p-2 pl-10">
               <Chevrons />
             </div>
 
@@ -178,11 +178,11 @@ export default function TerminalDisplay({
 
               
             {/* Clock */}
-            <div className="p-10">
+            <div className="pl-28">
               <Label>Time</Label>
               <p
-                className="mt-[1.2cqw] font-bold leading-none tabular-nums whitespace-nowrap"
-              style={{ ...fs(3.2), color: GOLD }}
+                className="mt-[1.2cqw] font-bold"
+              style={{ ...fs(4.2), color: GOLD }}
               >
                 {clock}
               </p>

@@ -4,7 +4,23 @@
 
 html, body, #root { min-height: 100%; margin: 0; }
 
-.bottom-row { grid-template-columns: 62fr 66fr 34fr 76fr 70fr 60fr; }
+html, body, #root { width: 100%; }
+body { min-width: 320px; }
+
+.terminal-display {
+  /* The board fits the available width and height without distorting its ratio. */
+  width: min(100%, calc((100vh - 3rem) * 368 / 121));
+}
+
+.terminal-top {
+  height: 55%;
+}
+
+.bottom-row { grid-template-columns: 0.62fr 0.66fr 0.34fr 0.76fr 0.25fr 0.60fr; }
+.bottom-row > div { min-width: 0; }
+.bottom-row > div:nth-child(2),
+.bottom-row > div:nth-child(4),
+.bottom-row > div:nth-child(6) { padding: 0 1.5cqw; }
 
 .blink-bg {
   display: inline-block;
@@ -29,7 +45,11 @@ html, body, #root { min-height: 100%; margin: 0; }
 
 @media (max-width: 600px) {
   .terminal-page { padding: 10px !important; }
-  .bottom-row { grid-template-columns: 0.55fr 1fr 0.45fr 1fr 0.4fr 0.8fr; }
+  .terminal-display { width: min(100%, calc((100vh - 20px) * 368 / 121)); }
+  .bottom-row { grid-template-columns: 0.45fr 1fr 0.35fr 1fr 0.12fr 0.75fr; }
+  .bottom-row > div:nth-child(2),
+  .bottom-row > div:nth-child(4),
+  .bottom-row > div:nth-child(6) { padding: 0 1cqw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -172,23 +172,17 @@ export default function TerminalDisplay({
             <div className="p-10">
               <Label>Next Bus</Label>
               <p className="mt-[1.2cqw] font-extrabold leading-none text-[#eea508]" style={fs(9.5)}>
-                <span className="blink-bg">{next ? next.start : "--:--"}</span>
+                <span className="blink-bg">{next ? next.start : "-:-"}</span>
               </p>
             </div>
 
-            {/* Dash */}
-            <div>
-              <span className="block font-extrabold leading-none text-[#eea508]" style={fs(5.5)}>
-                –
-              </span>
-            </div>
               
             {/* Clock */}
             <div className="p-10">
               <Label>Time</Label>
               <p
                 className="mt-[1.2cqw] font-bold leading-none tabular-nums whitespace-nowrap"
-              style={{ ...fs(2.7), color: GOLD }}
+              style={{ ...fs(3.2), color: GOLD }}
               >
                 {clock}
               </p>
